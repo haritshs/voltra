@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Lexend", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #eef0f3;
+  --color-ink: #17181c;
+  --color-muted: #8a8f99;
+  --color-subtle: #f6f7f9;
+  --color-line: #e6e8ec;
+  --color-accent: #f5c33b;
+  --color-normal: #a9c1f5;
+  --color-critical: #f28b82;
+  --color-critical-text: #e5484d;
+
+  --radius-card: 28px;
+}
+
+body {
+  @apply bg-canvas font-sans text-ink antialiased;
+}
