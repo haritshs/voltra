@@ -12,7 +12,11 @@
   --color-normal: #a9c1f5;
   --color-critical: #f28b82;
   --color-critical-text: #e5484d;
-
+  --color-success: #3fb27f;
+  --color-success-soft: #e3f5ec;
+  --color-warning-soft: #fdf3d6;
+  --color-critical-soft: #fde8e7;
+  --color-info-soft: #e8eefc;
   --radius-card: 28px;
 }
 
