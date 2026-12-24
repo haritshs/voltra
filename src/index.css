@@ -5,18 +5,30 @@
 
   --color-canvas: #eef0f3;
   --color-ink: #17181c;
+  --color-body: #4b4f57;
+  --color-secondary: #6b6f78;
   --color-muted: #8a8f99;
+  --color-faint: #a6aab2;
+  --color-ghost: #c2c6cd;
   --color-subtle: #f6f7f9;
+  --color-chip: #f2f3f5;
+  --color-track: #e4e7eb;
   --color-line: #e6e8ec;
+
   --color-accent: #f5c33b;
+  --color-highlight: #f8d24a;
+  --color-orange: #f28a4c;
   --color-normal: #a9c1f5;
   --color-critical: #f28b82;
   --color-critical-text: #e5484d;
+  --color-critical-soft: #fdecea;
+  --color-warning: #c9971a;
+  --color-warning-soft: #fdf4d7;
+  --color-info: #4c6fd8;
+  --color-info-soft: #e8eefc;
   --color-success: #3fb27f;
   --color-success-soft: #e3f5ec;
-  --color-warning-soft: #fdf3d6;
-  --color-critical-soft: #fde8e7;
-  --color-info-soft: #e8eefc;
+
   --radius-card: 28px;
 }
 

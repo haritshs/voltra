@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { ArrowLeft, Building2, ChevronDown } from "lucide-react";
 import { IconButton } from "../ui/IconButton";
-import { Button } from "../ui/Button";
 
 type PageHeaderProps = {
   title: string;
@@ -13,19 +12,19 @@ export function PageHeader({ title, actions }: PageHeaderProps) {
   const navigate = useNavigate();
 
   return (
-    <div className="flex items-center justify-between gap-6">
-      <div className="flex items-center gap-4">
-        <IconButton label="Back" onClick={() => navigate(-1)}>
-          <ArrowLeft className="size-5" />
+    <div className="flex items-center justify-between gap-6 pt-6">
+      <div className="flex items-center gap-5">
+        <IconButton label="Back" className="size-13.75" onClick={() => navigate(-1)}>
+          <ArrowLeft className="size-5" strokeWidth={1.75} />
         </IconButton>
-        <h1 className="text-4xl font-light tracking-tight">{title}</h1>
-        <Button variant="secondary">
-          <Building2 className="size-4" />
-          Aurora Tower
-          <ChevronDown className="size-4 text-muted" />
-        </Button>
+        <h1 className="text-[44px] leading-[55px]">{title}</h1>
+        <button type="button" className="flex h-8.5 items-center gap-2 rounded-full bg-white/70 px-3.5 text-[13.5px]">
+          <Building2 className="size-3.75" strokeWidth={1.75} />
+          Menara Aksa, Jakarta · 24 floors
+          <ChevronDown className="size-3.25 text-muted" />
+        </button>
       </div>
-      {actions && <div className="flex items-center gap-3">{actions}</div>}
+      {actions && <div className="flex items-center gap-2.5">{actions}</div>}
     </div>
   );
 }
