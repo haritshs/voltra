@@ -6,6 +6,10 @@ export type ZoneTone = "normal" | "critical" | "warning" | "idle";
 export type ZoneIcon = "monitor" | "users" | "coffee" | "server" | "sofa";
 export type DeviceIcon = "fan" | "server" | "wind" | "bulb" | "plug";
 export type StatusFilter = "all" | "alerts" | "offline" | "online";
+export type AlertSeverity = "critical" | "warning" | "info";
+export type AlertState = "open" | "acknowledged" | "resolved";
+export type AlertTag = "after-hours" | "offline";
+export type ViewId = "mine" | "critical" | "after-hours" | "offline";
 
 export type Anomaly = {
   id: string;
@@ -113,4 +117,34 @@ export type DeviceDetail = {
   stats: DeviceStat[];
   setpoint: number;
   maintenance?: { title: string; detail: string };
+};
+
+export type Person = { initials: string; name: string; role: string };
+
+export type AlertItem = {
+  id: string;
+  severity: AlertSeverity;
+  title: string;
+  description: string;
+  location: string;
+  device: string;
+  time: string;
+  icon: DeviceKind;
+  assignee: string | null;
+  tags: AlertTag[];
+  state: AlertState;
+};
+
+export type ActivityEvent = {
+  title: string;
+  detail: string;
+  time: string;
+  tone?: "critical" | "pending";
+};
+
+export type AlertDetail = {
+  openFor: string;
+  impacts: { label: string; value: string; unit: string; prefix?: string }[];
+  fix: { text: string; saving: string };
+  activity: ActivityEvent[];
 };
