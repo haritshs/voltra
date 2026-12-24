@@ -28,6 +28,9 @@
   --color-info-soft: #e8eefc;
   --color-success: #3fb27f;
   --color-success-soft: #e3f5ec;
+  --color-online: #2e9e62;
+  --color-online-soft: #e9f7ef;
+  --color-good: #7fd1a4;
 
   --radius-card: 28px;
 }

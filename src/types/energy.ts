@@ -5,6 +5,7 @@ export type KpiTone = "critical" | "warning" | "neutral";
 export type ZoneTone = "normal" | "critical" | "warning" | "idle";
 export type ZoneIcon = "monitor" | "users" | "coffee" | "server" | "sofa";
 export type DeviceIcon = "fan" | "server" | "wind" | "bulb" | "plug";
+export type StatusFilter = "all" | "alerts" | "offline" | "online";
 
 export type Anomaly = {
   id: string;
@@ -73,4 +74,43 @@ export type Device = {
   icon: DeviceIcon;
   alert?: boolean;
   on: boolean;
+};
+
+export type DeviceStatus = "alert" | "warning" | "online" | "offline";
+export type DeviceKind = "grid" | "fan" | "snowflake" | "bulb" | "gauge" | "radar" | "lift" | "sun" | "battery";
+export type CategoryId = "all" | "hvac" | "lighting" | "meters" | "sensors" | "elevators" | "solar";
+
+export type DeviceCategory = {
+  id: CategoryId;
+  label: string;
+  count: number;
+  icon: DeviceKind;
+  barColor: string;
+};
+
+export type FleetDevice = {
+  id: string;
+  name: string;
+  type: string;
+  category: Exclude<CategoryId, "all">;
+  location: string;
+  status: DeviceStatus;
+  power: string;
+  health: number | null;
+  lastSeen: string;
+  icon: DeviceKind;
+  on: boolean;
+};
+
+export type DeviceStat = { label: string; value: string; unit?: string; warning?: boolean };
+
+export type DeviceDetail = {
+  alert?: { title: string; message: string };
+  livePowerKw: number;
+  delta: string;
+  history: number[];
+  afterHoursFrom: number;
+  stats: DeviceStat[];
+  setpoint: number;
+  maintenance?: { title: string; detail: string };
 };
