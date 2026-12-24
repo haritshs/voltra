@@ -1,5 +1,10 @@
 export type AnomalyStatus = "critical" | "warning" | "info";
 export type FloorStatus = "critical" | "high" | "normal";
+export type FloorLevel = "low" | "normal" | "high" | "critical";
+export type KpiTone = "critical" | "warning" | "neutral";
+export type ZoneTone = "normal" | "critical" | "warning" | "idle";
+export type ZoneIcon = "monitor" | "users" | "coffee" | "server" | "sofa";
+export type DeviceIcon = "fan" | "server" | "wind" | "bulb" | "plug";
 
 export type Anomaly = {
   id: string;
@@ -30,4 +35,42 @@ export type FlowNode = {
 export type EnergyFlowData = {
   columns: FlowNode[][];
   linkColorFrom: ("source" | "target")[];
+};
+
+export type StackFloor = {
+  floor: number;
+  loadKw: number;
+  critical?: boolean;
+};
+
+export type FloorKpi = {
+  label: string;
+  value: string;
+  unit: string;
+  delta?: { text: string; tone: KpiTone };
+};
+
+export type Zone = {
+  id: string;
+  name: string;
+  detail: string;
+  loadKw: number;
+  tone: ZoneTone;
+  icon: ZoneIcon;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+};
+
+export type HvacUnit = { id: string; x: number; y: number; alert?: boolean };
+
+export type Device = {
+  id: string;
+  name: string;
+  detail: string;
+  powerKw: number;
+  icon: DeviceIcon;
+  alert?: boolean;
+  on: boolean;
 };

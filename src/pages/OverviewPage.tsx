@@ -1,6 +1,8 @@
-import { ChevronDown, RefreshCw, SlidersHorizontal } from "lucide-react";
+//import { ChevronDown, RefreshCw, SlidersHorizontal } from "lucide-react";
 import { PageHeader } from "../components/layouts/PageHeader";
-import { IconButton } from "../components/ui/IconButton";
+//import { IconButton } from "../components/ui/IconButton";
+import { PageControls } from "../components/layouts/PageControls";
+
 import {
   anomalies,
   currentLoad,
@@ -18,7 +20,7 @@ import { EnergyFlowCard } from "../features/overview/EnergyFlowCard";
 import { FloorLoadCard } from "../features/overview/FloorLoadCard";
 import { QuickControls } from "../features/overview/QuickControls";
 
-function HeaderControls() {
+/*function HeaderControls() {
   return (
     <>
       <span className="flex h-10 items-center gap-2 rounded-full bg-white/70 px-4 text-[13.5px]">
@@ -37,12 +39,12 @@ function HeaderControls() {
       </IconButton>
     </>
   );
-}
+}*/
 
 export function OverviewPage() {
   return (
     <>
-      <PageHeader title="Energy Center" actions={<HeaderControls />} />
+      <PageHeader title="Energy Center" actions={<PageControls />} />
 
       <div className="grid grid-cols-[420px_minmax(0,1fr)_399px] items-start gap-5 pt-5.25 pb-24">
         <div className="flex flex-col gap-5">

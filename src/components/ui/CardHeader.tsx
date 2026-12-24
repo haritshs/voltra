@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
 
 type CardHeaderProps = {
-  title: string;
+  title: ReactNode;
   subtitle?: string;
   action?: ReactNode;
   subtitleClassName?: string;

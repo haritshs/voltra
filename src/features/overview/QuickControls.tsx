@@ -5,7 +5,7 @@ import { cn } from "../../lib/cn";
 
 const pill = "flex h-11 items-center gap-2 rounded-full bg-chip pr-4.5 pl-4 text-sm transition-colors";
 
-export function QuickControls({ className }: { className?: string }) {
+export function QuickControls({ temperature = 24, className }: { temperature?: number; className?: string }) {
   const [eco, setEco] = useState(true);
 
   return (
@@ -17,7 +17,7 @@ export function QuickControls({ className }: { className?: string }) {
     >
       <button type="button" className={pill}>
         <Thermometer className="size-4" strokeWidth={1.75} />
-        24°C
+        {temperature}°C
       </button>
       <button type="button" className={pill}>
         <Lamp className="size-4" strokeWidth={1.75} />

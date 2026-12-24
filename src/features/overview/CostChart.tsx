@@ -1,4 +1,5 @@
 import { formatJt } from "../../lib/format";
+import { smoothPath } from "../../lib/chart";
 
 type CostChartProps = {
   days: string[];
@@ -11,15 +12,6 @@ const W = 364;
 const H = 112;
 const TOP = 62;
 const BOTTOM = 96;
-
-function smoothPath(points: { x: number; y: number }[]) {
-  return points.reduce((d, point, i) => {
-    if (i === 0) return `M ${point.x} ${point.y}`;
-    const prev = points[i - 1];
-    const midX = (prev.x + point.x) / 2;
-    return `${d} C ${midX} ${prev.y} ${midX} ${point.y} ${point.x} ${point.y}`;
-  }, "");
-}
 
 export function CostChart({ days, values, activeIndex, className }: CostChartProps) {
   const max = Math.max(...values);
