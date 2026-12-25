@@ -157,3 +157,45 @@ export type ReportSchedule = { id: string; name: string; to: string; next: strin
 export type ReportKpi = { label: string; value: string; unit: string; delta: string };
 export type SystemShare = { label: string; mwh: number; color: string };
 export type TenantCost = { name: string; detail: string; costJt: number };
+
+export type AutomationIcon = "moon" | "zap" | "sun" | "bulb" | "thermo" | "leaf";
+export type AutomationFilter = "all" | "energy" | "comfort" | "paused";
+
+export type Automation = {
+  id: string;
+  name: string;
+  trigger: string;
+  stats: string;
+  category: "energy" | "comfort";
+  icon: AutomationIcon;
+  on: boolean;
+};
+
+export type FlowNodeKind = "trigger" | "if" | "and" | "then" | "else";
+export type FlowNodeIcon = "clock" | "users" | "gauge" | "power" | "bell" | "leaf";
+
+export type FlowStep = {
+  id: string;
+  kind: FlowNodeKind;
+  title: string;
+  detail: string;
+  icon: FlowNodeIcon;
+  x: number;
+  y: number;
+};
+
+export type FlowEdge = {
+  from: string;
+  to: string;
+  label?: "Yes" | "No";
+  addStep?: boolean;
+};
+
+export type AutomationFlow = {
+  subtitle: string;
+  nodes: FlowStep[];
+  edges: FlowEdge[];
+  addActionAt: { x: number; y: number; after: string };
+  estimate: string;
+  runs: { day: string; result: string; running?: boolean }[];
+};
