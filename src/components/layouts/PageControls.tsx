@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { ChevronDown, RefreshCw, SlidersHorizontal } from "lucide-react";
 import { IconButton } from "../ui/IconButton";
 
-export function PageControls({ children }: { children?: ReactNode }) {
+export function PageControls({ children, dateLabel = "Today, 22 Dec" }: { children?: ReactNode; dateLabel?: string }) {
   return (
     <>
       <span className="flex h-10 items-center gap-2 rounded-full bg-white/70 px-4 text-[13.5px]">
@@ -10,7 +10,7 @@ export function PageControls({ children }: { children?: ReactNode }) {
         Live · updated 5s ago
       </span>
       <button type="button" className="flex h-10 items-center gap-2 rounded-full bg-white px-4.5 text-[13.5px]">
-        Today, 22 Dec
+        {dateLabel}
         <ChevronDown className="size-3.25 text-muted" />
       </button>
       {children}

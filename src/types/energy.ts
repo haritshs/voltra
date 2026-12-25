@@ -148,3 +148,12 @@ export type AlertDetail = {
   fix: { text: string; saving: string };
   activity: ActivityEvent[];
 };
+
+export type ReportIcon = "file" | "leaf" | "receipt" | "moon" | "trend" | "sun";
+export type ExportFormat = "pdf" | "excel" | "csv";
+
+export type ReportTemplate = { id: string; name: string; meta: string; last: string; icon: ReportIcon };
+export type ReportSchedule = { id: string; name: string; to: string; next: string };
+export type ReportKpi = { label: string; value: string; unit: string; delta: string };
+export type SystemShare = { label: string; mwh: number; color: string };
+export type TenantCost = { name: string; detail: string; costJt: number };
