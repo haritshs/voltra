@@ -1,4 +1,6 @@
 import { smoothPath } from "../../lib/chart";
+import { motion } from "motion/react";
+import { easeOut } from "../../lib/motion";
 
 type HourlyChartProps = {
   values: number[];
@@ -40,7 +42,7 @@ export function HourlyChart({ values, baseline, nowIndex, businessStart, busines
       ))}
 
       {values.map((kw, hour) => (
-        <rect
+        <motion.rect
           key={hour}
           x={centerOf(hour) - BAR_W / 2}
           y={yOf(kw)}
@@ -49,6 +51,10 @@ export function HourlyChart({ values, baseline, nowIndex, businessStart, busines
           rx={4}
           fill={isAfterHours(hour) ? "#f28b82" : "#a9c1f5"}
           opacity={hour === nowIndex ? 1 : 0.85}
+          style={{ originY: 1 }}
+          initial={{ scaleY: 0 }}
+          animate={{ scaleY: 1 }}
+          transition={{ duration: 0.6, ease: easeOut, delay: 0.15 + hour * 0.02}}
         />
       ))}
 

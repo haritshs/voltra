@@ -1,4 +1,7 @@
 import { cn } from "../../lib/cn";
+import { CountUp } from "../../components/ui/CountUp";
+import { motion } from "motion/react";
+import { easeOut } from "../../lib/motion";
 
 type GaugeProps = {
   percent: number;
@@ -40,14 +43,14 @@ export function Gauge({ percent, caption, className }: GaugeProps) {
           </linearGradient>
         </defs>
         <path d={`M ${CX - 150} ${CY} A 150 150 0 0 1 ${CX + 150} ${CY} Z`} fill="url(#gauge-fill)" />
-        <path d={arcTo(1)} fill="none" stroke="#eceef1" strokeWidth={4} strokeLinecap="round" />
+        <motion.path d={arcTo(1)} fill="none" stroke="#eceef1" strokeWidth={4} strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: easeOut, delay: 0.2 }} />
         <path d={arcTo(fraction)} fill="none" stroke="url(#gauge-progress)" strokeWidth={4} strokeLinecap="round" />
-        <circle cx={knob.x} cy={knob.y} r={6.5} fill="#f28a4c" stroke="#ffffff" strokeWidth={2.5} />
+        <motion.circle cx={knob.x} cy={knob.y} r={6.5} fill="#f28a4c" stroke="#ffffff" strokeWidth={2.5} initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.35, ease: easeOut, delay: 1.2 }}/>
       </svg>
 
       <div className="absolute inset-x-0 top-21.25 flex flex-col items-center gap-1.5">
         <p className="flex items-start gap-0.5">
-          <span className="text-[28px] leading-[35px]">{percent}</span>
+          <CountUp value={percent} className="text-[28px] leading-[35px]" />
           <span className="text-[11px] text-faint">%</span>
         </p>
         <p className="text-[12.5px] text-secondary">{caption}</p>

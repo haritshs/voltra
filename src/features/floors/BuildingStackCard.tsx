@@ -4,6 +4,8 @@ import { CardHeader } from "../../components/ui/CardHeader";
 import { Segmented } from "../../components/ui/Segmented";
 import { cn } from "../../lib/cn";
 import type { FloorLevel, StackFloor } from "../../types/energy";
+import { motion } from "motion/react";
+import { easeOut } from "../../lib/motion";
 
 const MAX_KW = 66;
 
@@ -60,7 +62,7 @@ export function BuildingStackCard({ floors, className }: { floors: StackFloor[];
       </div>
 
       <ul className="flex flex-col gap-0.75">
-        {floors.map((item) => {
+        {floors.map((item, index) => {
           const level = levelOf(item);
           const isCritical = level === "critical";
           const value = unit === "kw" ? `${item.loadKw} kW` : `${Math.round((item.loadKw / total) * 100)}%`;
@@ -73,9 +75,11 @@ export function BuildingStackCard({ floors, className }: { floors: StackFloor[];
                 {item.floor}
               </span>
               <span className={cn("h-3.5 flex-1 overflow-hidden rounded-[5px]", isCritical ? "bg-white" : "bg-[#f1f2f5]")}>
-                <span
+                <motion.span
                   className={cn("block h-full rounded-[5px]", levelStyles[level].bar)}
-                  style={{ width: `${Math.min(item.loadKw / MAX_KW, 1) * 100}%` }}
+                  initial={{ width: 0 }}
+                  animate={{ width: `${Math.min(item.loadKw / MAX_KW, 1) * 100}%` }}
+                  transition={{ duration: 0.7, ease: easeOut, delay: 0.2 + index * 0.02 }}
                 />
               </span>
               <span className={cn("w-10.5 text-right text-[11.5px]", isCritical && "text-critical-text")}>{value}</span>

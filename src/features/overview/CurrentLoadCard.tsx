@@ -4,6 +4,7 @@ import { DeltaBadge } from "../../components/ui/DeltaBadge";
 import { OpenButton } from "../../components/ui/OpenButton";
 import { formatSigned } from "../../lib/format";
 import { Gauge } from "./Gauge";
+import { CountUp } from "../../components/ui/CountUp";
 
 type LoadPart = { label: string; valueKw: number; color: string };
 
@@ -24,7 +25,7 @@ export function CurrentLoadCard({ valueKw, deltaPct, deltaKw, peakLimitKw, break
 
       <div className="mt-5.5 flex items-center gap-3">
         <p className="flex items-baseline gap-0.5">
-          <span className="text-[50px] leading-[63px]">{valueKw}</span>
+          <CountUp value={valueKw} className="text-[50px] leading-[63px]" />
           <span className="text-[17px] font-light text-faint">kW</span>
         </p>
         <DeltaBadge value={deltaPct} />

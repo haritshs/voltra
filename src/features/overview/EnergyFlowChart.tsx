@@ -1,4 +1,5 @@
 import type { EnergyFlowData, FlowNode } from "../../types/energy";
+import { motion } from "motion/react";
 
 const W = 949;
 const H = 220;
@@ -78,7 +79,14 @@ export function EnergyFlowChart({ data }: { data: EnergyFlowData }) {
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full overflow-visible" role="img" aria-label="Energy flow from sources to systems to outcomes">
       {columns.slice(0, -1).map((column, i) =>
         ribbons(column, columns[i + 1], scale, data.linkColorFrom[i]).map((ribbon) => (
-          <path key={ribbon.key} d={ribbon.d} fill={ribbon.color} />
+          <motion.path
+            key={ribbon.key}
+            d={ribbon.d}
+            fill={ribbon.color}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.3 + i * 0.15 }}
+          />
         )),
       )}
       {columns.flat().map((node) => (

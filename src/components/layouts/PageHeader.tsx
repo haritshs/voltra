@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { ArrowLeft, Building2, ChevronDown } from "lucide-react";
 import { IconButton } from "../ui/IconButton";
+import { motion } from "motion/react";
+import { cardVariants } from "../../lib/motion";
 
 type PageHeaderProps = {
   title: string;
@@ -12,7 +14,7 @@ export function PageHeader({ title, actions }: PageHeaderProps) {
   const navigate = useNavigate();
 
   return (
-    <div className="flex items-center justify-between gap-6 pt-6">
+    <motion.div variants={cardVariants} className="flex items-center justify-between gap-6 pt-6">
       <div className="flex items-center gap-5">
         <IconButton label="Back" className="size-13.75" onClick={() => navigate(-1)}>
           <ArrowLeft className="size-5" strokeWidth={1.75} />
@@ -25,6 +27,6 @@ export function PageHeader({ title, actions }: PageHeaderProps) {
         </button>
       </div>
       {actions && <div className="flex items-center gap-2.5">{actions}</div>}
-    </div>
+    </motion.div>
   );
 }
