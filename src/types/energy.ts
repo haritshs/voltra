@@ -199,3 +199,29 @@ export type AutomationFlow = {
   estimate: string;
   runs: { day: string; result: string; running?: boolean }[];
 };
+
+export type Weekday = "Mon" | "Tue" | "Wed" | "Thu" | "Fri" | "Sat" | "Sun";
+export type Role = "Admin" | "Facilities" | "Finance · view only";
+
+export type SettingsForm = {
+  name: string;
+  type: string;
+  address: string;
+  floors: string;
+  area: string;
+  timezone: string;
+  days: Weekday[];
+  open: string;
+  close: string;
+  tariff: string;
+  capacity: string;
+  alertPct: number;
+  roles: Record<string, Role>;
+};
+
+export type SettingsErrors = Partial<Record<keyof SettingsForm, string>>;
+
+export type Member = { id: string; name: string; email: string; initials: string; gradient: string; isYou?: boolean };
+
+export type IntegrationIcon = "server" | "gauge" | "sun" | "message" | "hash" | "calendar";
+export type Integration = { id: string; name: string; detail: string; icon: IntegrationIcon; connected: boolean };
