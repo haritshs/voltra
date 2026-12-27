@@ -1,75 +1,67 @@
-# React + TypeScript + Vite
+# Voltra — Smart Building Energy Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A 7-page energy management dashboard for commercial buildings, designed in Figma and built with React, TypeScript and Tailwind CSS.
 
-Currently, two official plugins are available:
+**[Live demo →](https://voltra-five.vercel.app)** · Designed and built by Harits Suseno
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Voltra Energy Center](docs/screenshots/overview.webp)
 
-## React Compiler
+## Pages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| | |
+| --- | --- |
+| ![Floors](docs/screenshots/floors.webp) **Floors** — 24-floor load stack, live floor plan and hourly load vs baseline | ![Devices](docs/screenshots/devices.webp) **Devices** — fleet health, filterable device table and live detail panel |
+| ![Alerts](docs/screenshots/alerts.webp) **Alerts** — inbox grouped by severity, alert lifecycle and activity history | ![Reports](docs/screenshots/reports.webp) **Reports** — monthly summary, 12-month trend and CSV / PDF export |
+| ![Automations](docs/screenshots/automations.webp) **Automations** — flow builder with zoom and an animated test run | ![Settings](docs/screenshots/settings.webp) **Settings** — building profile, tariffs and team roles with live validation |
 
-## Expanding the ESLint configuration
+## Highlights
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Charts built from scratch in SVG** — gauge, Sankey energy flow, donut, hourly bars and trend lines, no chart library
+- **Connected UI state** — filters, selections and on/off switches stay in sync across cards
+- **Alert lifecycle** — open → acknowledged → resolved, with notes and an activity timeline
+- **Flow builder** — data-driven nodes and connectors, zoom controls and a step-by-step test run
+- **Real exports** — CSV download, print-to-PDF and copy-link
+- **Form UX** — live validation, unsaved-change count, discard and a leave-page warning
+- **Design tokens** — Figma colours, radii and type mapped 1:1 to Tailwind v4 theme variables
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Tech stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+React · TypeScript · Vite · Tailwind CSS v4 · React Router · Lucide icons · Vercel
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Process
+
+1. **Concept** — explored the dashboard direction with pen.dev
+2. **Design** — rebuilt every page in Figma at 1920 × 1080 with a shared component library and Lexend type
+3. **Motion** — prototyped camera-style motion previews for social media
+4. **Build** — translated design tokens to Tailwind and built each page as typed, data-driven React components
+
+## Project structure
 
 ```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+src/
+├── components/   ui (Card, Button, Switch…) and layouts (TopNav, PageHeader, AppShell)
+├── features/     one folder per page: overview, floors, devices, alerts, reports, automations, settings
+├── data/         mock data for each page
+├── types/        shared TypeScript types
+├── lib/          helpers (cn, format, chart, download)
+└── pages/        route components
 ```
+
+## Run locally
+
+```bash
+git clone https://github.com/haritshs/voltra.git
+cd voltra
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. Best viewed at 1920 × 1080.
+
+> All data in this project is mock data for demonstration purposes.
+
+## Contact
+
+**Harits Haru Suseno** — UI/UX Designer, Indonesia
+
+[Email](mailto:harits.hs@gmail.com)
