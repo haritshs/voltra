@@ -40,7 +40,11 @@ export function LoadTodayCard({ subtitle, ...chart }: LoadTodayCardProps) {
         }
       />
       <div className="pt-3.5">
-        <HourlyChart {...chart} />
+        <div className="-mx-1 overflow-x-auto px-1">
+          <div className="min-w-[640px]">
+            <HourlyChart {...chart} />
+          </div>
+        </div>
       </div>
     </Card>
   );

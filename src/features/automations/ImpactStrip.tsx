@@ -31,10 +31,10 @@ export function ImpactStrip({ stats, activeCount }: ImpactStripProps) {
   ];
 
   return (
-    <Card className="h-36.5 flex-row items-center justify-between px-8.25 py-0">
-      <div className="flex divide-x divide-[#e9ebef]">
+    <Card className="items-start gap-6 px-6 py-6 xl:h-36.5 xl:flex-row xl:items-center xl:justify-between xl:px-8.25 xl:py-0">
+      <div className="grid grid-cols-2 gap-5 md:flex md:gap-0 md:divide-x md:divide-[#e9ebef]">
         {metrics.map((metric) => (
-          <div key={metric.label} className="flex flex-col gap-1.5 px-7 first:pl-0">
+          <div key={metric.label} className="flex flex-col gap-1.5 md:px-7 md:first:pl-0">
             <span className="text-[12.5px] text-muted">{metric.label}</span>
             <span className="flex items-center gap-3">
               <span className="flex items-baseline gap-1">
@@ -49,7 +49,7 @@ export function ImpactStrip({ stats, activeCount }: ImpactStripProps) {
         ))}
       </div>
 
-      <div className="flex w-75 flex-col gap-2">
+      <div className="flex w-full flex-col gap-2 xl:w-75">
         <span className="flex justify-between text-[12px]">
           <span className="text-muted">Daily savings · Dec</span>
           <span>Rp {formatJt(average)} jt avg</span>

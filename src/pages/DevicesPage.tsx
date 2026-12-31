@@ -10,6 +10,7 @@ import { DeviceDetailCard } from "../features/devices/DeviceDetailCard";
 import { DeviceHealthCard } from "../features/devices/DeviceHealthCard";
 import { QuickControls } from "../features/overview/QuickControls";
 import type { CategoryId, StatusFilter } from "../types/energy";
+import { ThreeColumnLayout } from "../components/layouts/ThreeColumnLayout";
 
 export function DevicesPage() {
   const [category, setCategory] = useState<CategoryId>("all");
@@ -54,14 +55,17 @@ export function DevicesPage() {
         }
       />
 
-      <div className="grid grid-cols-[420px_minmax(0,1fr)_399px] gap-5 pt-5.25 pb-24">
-        <div className="flex flex-col gap-5">
-          <DeviceHealthCard {...fleet} />
-          <CategoriesCard categories={categories} selected={category} onSelect={setCategory} className="flex-1" />
-        </div>
-
-        <div className="flex flex-col">
-          <AllDevicesCard
+      <ThreeColumnLayout
+        className="items-start"
+        left={
+          <>
+            <DeviceHealthCard {...fleet} />
+            <CategoriesCard categories={categories} selected={category} onSelect={setCategory} className="flex-1" />
+          </>
+        }
+        main={
+          <>
+            <AllDevicesCard
             devices={visibleDevices}
             total={fleet.total}
             floors={fleet.floors}
@@ -75,21 +79,23 @@ export function DevicesPage() {
             power={power}
             onPowerChange={setDevicePower}
             className="flex-1"
-          />
-        </div>
-
-        <div className="flex flex-col">
-          <DeviceDetailCard
-            key={selectedId ?? "none"}
-            device={selectedDevice}
-            detail={selectedId ? deviceDetails[selectedId] : undefined}
-            isOn={selectedId ? power[selectedId] : false}
-            onPowerChange={(on) => selectedId && setDevicePower(selectedId, on)}
-            onClose={() => setSelectedId(null)}
-            className="flex-1"
-          />
-        </div>
-      </div>
+            />
+          </>
+        }
+        right={
+          <>
+            <DeviceDetailCard
+              key={selectedId ?? "none"}
+              device={selectedDevice}
+              detail={selectedId ? deviceDetails[selectedId] : undefined}
+              isOn={selectedId ? power[selectedId] : false}
+              onPowerChange={(on) => selectedId && setDevicePower(selectedId, on)}
+              onClose={() => setSelectedId(null)}
+              className="flex-1"
+            />
+          </>
+        }
+      />
 
       <QuickControls className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2" />
     </>

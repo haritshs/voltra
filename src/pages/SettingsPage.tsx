@@ -66,15 +66,15 @@ export function SettingsPage() {
         }
       />
 
-      <div className="grid grid-cols-[300px_minmax(0,1fr)_minmax(0,1fr)] gap-5 pt-5.25 pb-10">
-        <SettingsNav className="h-full" />
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[260px_minmax(0,1fr)] 2xl:grid-cols-[300px_minmax(0,1fr)_minmax(0,1fr)] pt-5.25 pb-10">
+        <SettingsNav className="hidden h-full lg:row-span-2 lg:flex 2xl:row-span-1" />
 
         <div className="flex flex-col gap-5">
           <BuildingProfileCard form={form} errors={errors} onChange={update} />
           <TariffCard form={form} errors={errors} onChange={update} />
         </div>
 
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5 lg:col-start-2 2xl:col-start-auto">
           <TeamCard form={form} onChange={update} />
           <IntegrationsCard className="flex-1" />
         </div>

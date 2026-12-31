@@ -38,7 +38,7 @@ export function AutomationsPage() {
       <div className="flex flex-col gap-5 pt-5.25 pb-24">
         <ImpactStrip stats={automationStats} activeCount={activeCount} />
 
-        <div className="grid grid-cols-[460px_minmax(0,1fr)] gap-5">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-[400px_minmax(0,1fr)] 2xl:grid-cols-[460px_minmax(0,1fr)]">
           <AutomationListCard
             automations={automations}
             total={automationStats.total}

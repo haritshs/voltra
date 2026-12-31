@@ -17,7 +17,7 @@ export function BuildingProfileCard({ form, errors, onChange }: CardProps) {
     <Card id="building-profile" className="scroll-mt-6 pt-6.5 pb-6">
       <CardHeader title="Building profile" subtitle="Used for baselines, reports and occupancy schedules" />
 
-      <div className="grid grid-cols-2 gap-x-4.5 gap-y-4 pt-5">
+      <div className="grid grid-cols-1 gap-x-4.5 md:grid-cols-2 gap-y-4 pt-5">
         <FormField label="Building name" error={errors.name}>
           <input className={inputClass} value={form.name} onChange={(e) => onChange("name", e.target.value)} />
         </FormField>
@@ -48,7 +48,7 @@ export function BuildingProfileCard({ form, errors, onChange }: CardProps) {
 
       <div className="flex flex-col gap-2 pt-5">
         <span className="text-[12px] text-secondary">Operating hours</span>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {weekdays.map((day) => {
             const isOn = form.days.includes(day);
             return (

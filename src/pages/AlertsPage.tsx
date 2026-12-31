@@ -10,6 +10,7 @@ import { AlertSummaryCard } from "../features/alerts/AlertSummaryCard";
 import { ViewsRulesCard } from "../features/alerts/ViewsRulesCard";
 import { QuickControls } from "../features/overview/QuickControls";
 import type { AlertItem, AlertState, ViewId } from "../types/energy";
+import { ThreeColumnLayout } from "../components/layouts/ThreeColumnLayout";
 
 function matchesView(view: ViewId | null, alert: AlertItem) {
   if (view === "mine") return alert.assignee === currentUser;
@@ -67,21 +68,24 @@ export function AlertsPage() {
         }
       />
 
-      <div className="grid grid-cols-[420px_minmax(0,1fr)_399px] gap-5 pt-5.25 pb-24">
-        <div className="flex flex-col gap-5">
-          <AlertSummaryCard hourly={hourlyAlerts} />
-          <ViewsRulesCard
-            views={views}
-            counts={viewCounts}
-            selected={view}
-            onSelect={setView}
-            rules={rules}
-            className="flex-1"
-          />
-        </div>
-
-        <div className="flex flex-col">
-          <AlertInboxCard
+      <ThreeColumnLayout
+        className="items-start"
+        left={
+          <>
+            <AlertSummaryCard hourly={hourlyAlerts} />
+            <ViewsRulesCard
+              views={views}
+              counts={viewCounts}
+              selected={view}
+              onSelect={setView}
+              rules={rules}
+              className="flex-1"
+            />
+          </>
+        }
+        main={
+          <>
+            <AlertInboxCard
             alerts={visible}
             tab={tab}
             onTabChange={setTab}
@@ -93,10 +97,11 @@ export function AlertsPage() {
             onAcknowledgeAll={acknowledgeAll}
             className="flex-1"
           />
-        </div>
-
-        <div className="flex flex-col">
-          <AlertDetailCard
+          </>
+        }
+        right={
+          <>
+            <AlertDetailCard
             key={selectedId ?? "none"}
             alert={selected}
             detail={selectedId ? alertDetails[selectedId] : undefined}
@@ -105,9 +110,9 @@ export function AlertsPage() {
             onClose={() => setSelectedId(null)}
             className="flex-1"
           />
-        </div>
-      </div>
-
+          </>
+        }
+      />
       <QuickControls className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2" />
     </>
   );

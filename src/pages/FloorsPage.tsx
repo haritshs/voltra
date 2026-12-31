@@ -20,6 +20,7 @@ import { FloorPlanCard } from "../features/floors/FloorPlanCard";
 import { LoadTodayCard } from "../features/floors/LoadTodayCard";
 import { RecommendedActionCard } from "../features/floors/RecommendedActionCard";
 import { QuickControls } from "../features/overview/QuickControls";
+import { ThreeColumnLayout } from "../components/layouts/ThreeColumnLayout";
 
 export function FloorsPage() {
   return (
@@ -36,7 +37,37 @@ export function FloorsPage() {
         }
       />
 
-      <div className="grid grid-cols-[420px_minmax(0,1fr)_399px] gap-5 pt-5.25 pb-24">
+      <ThreeColumnLayout
+        className="items-start"
+        left={
+          <>
+          <BuildingStackCard floors={stackFloors} className="flex-1" />
+          </>
+        }
+        main={
+          <>
+            <FloorPlanCard
+            floor={selectedFloor.floor}
+            tenant={selectedFloor.tenant}
+            subtitle={selectedFloor.subtitle}
+            kpis={floorKpis}
+            zones={zones}
+            core={core}
+            hvacUnits={hvacUnits}
+            alert={zoneAlert}
+            />
+            <LoadTodayCard {...hourlyLoad} />
+          </>
+        }
+        right={
+          <>
+            <RecommendedActionCard {...recommendation} />
+            <DevicesCard floor={selectedFloor.floor} connected={12} devices={floorDevices} className="flex-1" />
+          </>
+        }
+      />
+
+      {/* <div className="grid grid-cols-[420px_minmax(0,1fr)_399px] gap-5 pt-5.25 pb-24">
         <div className="flex flex-col">
           <BuildingStackCard floors={stackFloors} className="flex-1" />
         </div>
@@ -59,7 +90,7 @@ export function FloorsPage() {
           <RecommendedActionCard {...recommendation} />
           <DevicesCard floor={selectedFloor.floor} connected={12} devices={floorDevices} className="flex-1" />
         </div>
-      </div>
+      </div> */}
 
       <QuickControls temperature={23} className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2" />
     </>

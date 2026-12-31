@@ -39,7 +39,7 @@ export function BreakdownCard({ systems, tenants, tenantCount, totalCostJt, clas
           </ul>
         </section>
 
-        <span className="bg-[#eef0f3]" />
+        <span className="hidden bg-[#eef0f3] md:block" />
 
         <section className="flex flex-col gap-3.5">
           <div className="flex flex-col gap-1">

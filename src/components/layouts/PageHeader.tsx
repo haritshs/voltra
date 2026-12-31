@@ -14,8 +14,8 @@ export function PageHeader({ title, actions }: PageHeaderProps) {
   const navigate = useNavigate();
 
   return (
-    <motion.div variants={cardVariants} className="flex items-center justify-between gap-6 pt-6">
-      <div className="flex items-center gap-5">
+    <motion.div variants={cardVariants} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 pt-6">
+      <div className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3">
         <IconButton label="Back" className="size-13.75" onClick={() => navigate(-1)}>
           <ArrowLeft className="size-5" strokeWidth={1.75} />
         </IconButton>
@@ -26,7 +26,7 @@ export function PageHeader({ title, actions }: PageHeaderProps) {
           <ChevronDown className="size-3.25 text-muted" />
         </button>
       </div>
-      {actions && <div className="flex items-center gap-2.5">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}
     </motion.div>
   );
 }

@@ -58,9 +58,9 @@ export function AllDevicesCard(props: AllDevicesCardProps) {
         }
       />
 
-      <div className="flex items-center justify-between pt-5 pb-3.5">
-        <div className="flex items-center gap-2.5">
-          <label className="flex h-10 w-67.5 items-center gap-2 rounded-full bg-subtle px-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-5 pb-3.5">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <label className="flex h-10 w-full sm:w-67.5 items-center gap-2 rounded-full bg-subtle px-3.5">
             <Search className="size-3.75 shrink-0 text-muted" strokeWidth={1.75} />
             <input
               value={search}
@@ -110,88 +110,93 @@ export function AllDevicesCard(props: AllDevicesCardProps) {
         </div>
       </div>
 
-      <div className={cn(columns, "border-b border-line px-3 pb-2.5 text-[11.5px] text-muted")}>
-        <span>Device</span>
-        <span>Type</span>
-        <span>Location</span>
-        <span>Status</span>
-        <span>Power</span>
-        <span>Health</span>
-        <span>Last seen</span>
-        <span />
-      </div>
+      <div className="-mx-1 overflow-x-auto px-1">
+        <div className="min-w-[880px]">
+        
+          <div className={cn(columns, "border-b border-line px-3 pb-2.5 text-[11.5px] text-muted")}>
+            <span>Device</span>
+            <span>Type</span>
+            <span>Location</span>
+            <span>Status</span>
+            <span>Power</span>
+            <span>Health</span>
+            <span>Last seen</span>
+            <span />
+          </div>
 
-      <div className="flex flex-col gap-0.5 pt-1.5">
-        {devices.length === 0 && (
-          <p className="py-16 text-center text-[13px] text-muted">No devices match these filters.</p>
-        )}
+          <div className="flex flex-col gap-0.5 pt-1.5">
+            {devices.length === 0 && (
+              <p className="py-16 text-center text-[13px] text-muted">No devices match these filters.</p>
+            )}
 
-        {devices.map((device) => {
-          const Icon = deviceIcons[device.icon];
-          const isSelected = device.id === selectedId;
-          const isOn = power[device.id];
-          const isOffline = device.status === "offline";
-          return (
-            <div
-              key={device.id}
-              role="button"
-              tabIndex={0}
-              aria-pressed={isSelected}
-              onClick={() => onSelect(device.id)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  onSelect(device.id);
-                }
-              }}
-              className={cn(
-                columns,
-                "h-13.5 cursor-pointer rounded-[14px] border px-3 text-[13px] transition-colors",
-                isSelected ? "border-highlight bg-[#fdf1e6]" : "border-transparent hover:bg-subtle",
-              )}
-            >
-              <span className="flex items-center gap-3">
-                <span
+            {devices.map((device) => {
+              const Icon = deviceIcons[device.icon];
+              const isSelected = device.id === selectedId;
+              const isOn = power[device.id];
+              const isOffline = device.status === "offline";
+              return (
+                <div
+                  key={device.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isSelected}
+                  onClick={() => onSelect(device.id)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      onSelect(device.id);
+                    }
+                  }}
                   className={cn(
-                    "flex size-8.5 shrink-0 items-center justify-center rounded-full",
-                    device.status === "alert" ? "bg-critical-soft text-critical-text" : "bg-chip",
+                    columns,
+                    "h-13.5 cursor-pointer rounded-[14px] border px-3 text-[13px] transition-colors",
+                    isSelected ? "border-highlight bg-[#fdf1e6]" : "border-transparent hover:bg-subtle",
                   )}
                 >
-                  <Icon className="size-4" strokeWidth={1.75} />
-                </span>
-                <span className="flex flex-col gap-px">
-                  <span className="text-[13.5px]">{device.name}</span>
-                  <span className="text-[11px] text-muted">{device.id}</span>
-                </span>
-              </span>
-              <span className="text-body">{device.type}</span>
-              <span className="text-body">{device.location}</span>
-              <span>
-                <DeviceStatusChip status={device.status} />
-              </span>
-              <span className={cn(!isOn && !isOffline && "text-muted")}>
-                {isOn || isOffline ? device.power : "Off"}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className={cn("size-1.75 rounded-full", healthColor(device.health))} />
-                {device.health === null ? "—" : `${device.health}%`}
-              </span>
-              <span className="text-muted">{device.lastSeen}</span>
-              <span className="flex justify-end" onClick={(event) => event.stopPropagation()}>
-                {!isOffline && (
-                  <Switch
-                    checked={isOn}
-                    label={`Toggle ${device.name}`}
-                    onChange={(checked) => onPowerChange(device.id, checked)}
-                  />
-                )}
-              </span>
-            </div>
-          );
-        })}
+                  <span className="flex items-center gap-3">
+                    <span
+                      className={cn(
+                        "flex size-8.5 shrink-0 items-center justify-center rounded-full",
+                        device.status === "alert" ? "bg-critical-soft text-critical-text" : "bg-chip",
+                      )}
+                    >
+                      <Icon className="size-4" strokeWidth={1.75} />
+                    </span>
+                    <span className="flex flex-col gap-px">
+                      <span className="text-[13.5px]">{device.name}</span>
+                      <span className="text-[11px] text-muted">{device.id}</span>
+                    </span>
+                  </span>
+                  <span className="text-body">{device.type}</span>
+                  <span className="text-body">{device.location}</span>
+                  <span>
+                    <DeviceStatusChip status={device.status} />
+                  </span>
+                  <span className={cn(!isOn && !isOffline && "text-muted")}>
+                    {isOn || isOffline ? device.power : "Off"}
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <span className={cn("size-1.75 rounded-full", healthColor(device.health))} />
+                    {device.health === null ? "—" : `${device.health}%`}
+                  </span>
+                  <span className="text-muted">{device.lastSeen}</span>
+                  <span className="flex justify-end" onClick={(event) => event.stopPropagation()}>
+                    {!isOffline && (
+                      <Switch
+                        checked={isOn}
+                        label={`Toggle ${device.name}`}
+                        onChange={(checked) => onPowerChange(device.id, checked)}
+                      />
+                    )}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
-      <div className="mt-auto flex items-center justify-between pt-4">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
         <span className="text-[12.5px] text-muted">
           Showing 1–{devices.length} of {total} devices
         </span>

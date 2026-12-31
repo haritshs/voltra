@@ -41,7 +41,7 @@ export function ReportPreviewCard({ report, data, className }: ReportPreviewCard
 
       {data ? (
         <>
-          <div className="grid grid-cols-4 gap-2.5 pt-5 pb-5">
+          <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4 pt-5 pb-5">
             {data.kpis.map((kpi) => (
               <div key={kpi.label} className="flex flex-col gap-2 rounded-[18px] bg-subtle px-4 py-3.5">
                 <span className="text-[11.5px] text-muted">{kpi.label}</span>
@@ -67,7 +67,11 @@ export function ReportPreviewCard({ report, data, className }: ReportPreviewCard
               </span>
             </span>
           </div>
-          <TrendChart {...data.trend} />
+          <div className="-mx-1 overflow-x-auto px-1">
+            <div className="min-w-[640px]">
+              <TrendChart {...data.trend} /> 
+            </div>
+          </div>
         </>
       ) : (
         <div className="flex flex-1 flex-col items-center justify-center gap-2 py-16 text-center">

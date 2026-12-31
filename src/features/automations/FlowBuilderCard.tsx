@@ -56,7 +56,7 @@ export function FlowBuilderCard({ automation, flow, isActive, className }: FlowB
 
   return (
     <Card className={cn("gap-4 pt-6.25 pb-6", className)}>
-      <div className="flex items-center justify-between gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
         <div className="flex items-center gap-3.5">
           <span className="flex size-11.5 shrink-0 items-center justify-center rounded-full bg-warning-soft">
             <Icon className="size-5" strokeWidth={1.75} />
@@ -144,7 +144,7 @@ export function FlowBuilderCard({ automation, flow, isActive, className }: FlowB
               View history
             </button>
           </div>
-          <div className="grid grid-cols-6 gap-2">
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-3 2xl:grid-cols-6">
             {flow.runs.map((run) => (
               <div key={run.day} className={cn("flex h-12 items-center gap-2.5 rounded-2xl px-2.5", run.running ? "bg-warning-soft" : "bg-subtle")}>
                 <span

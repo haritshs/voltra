@@ -22,7 +22,7 @@ export function TariffCard({ form, errors, onChange }: CardProps) {
     <Card className="flex-1 pt-6.5 pb-6">
       <CardHeader title="Electricity tariff" subtitle="Time-of-use rates for cost and savings calculations" />
 
-      <div className="grid grid-cols-2 gap-4.5 pt-5">
+      <div className="grid grid-cols-1 gap-4.5 md:grid-cols-2 pt-5">
         <FormField label="Tariff plan" suffix={<ChevronDown className="size-3.5" />}>
           <select
             className="w-full min-w-0 cursor-pointer appearance-none bg-transparent text-[13.5px] outline-none"
@@ -45,7 +45,7 @@ export function TariffCard({ form, errors, onChange }: CardProps) {
       </div>
 
       <div className="flex flex-col gap-2.5 pt-5">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-[12px] text-secondary">Daily rate schedule</span>
           <span className="flex gap-4 text-[11.5px] text-body">
             <span className="flex items-center gap-1.5">

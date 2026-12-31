@@ -42,38 +42,43 @@ export function AnomaliesCard({ anomalies, className }: { anomalies: Anomaly[]; 
         }
       />
 
-      <div className="pt-4">
-        <div className={cn(columns, "pb-2.5 text-[11.5px] text-muted")}>
-          <span>Anomaly</span>
-          <span>Location</span>
-          <span>Status</span>
-          <span>Waste</span>
-          <span>Since</span>
-          <span>Action</span>
-        </div>
+      <div className="-mx-1 overflow-x-auto px-1">
+        <div className="min-w-[760px]">
+          <div className="pt-4">
+            <div className={cn(columns, "pb-2.5 text-[11.5px] text-muted")}>
+              <span>Anomaly</span>
+              <span>Location</span>
+              <span>Status</span>
+              <span>Waste</span>
+              <span>Since</span>
+              <span>Action</span>
+            </div>
 
-        {anomalies.map((item) => (
-          <div key={item.id} className={cn(columns, "h-13 text-[13.5px]")}>
-            <span>
-              #{item.id} · {item.title}
-            </span>
-            <span className="text-body">{item.location}</span>
-            <span>
-              <StatusChip status={item.status} />
-            </span>
-            <span>{item.wasteKw === null ? "—" : `${item.wasteKw} kW`}</span>
-            <span className="text-body">{item.since}</span>
-            <span>
-              <Button
-                variant={item.action.primary ? "primary" : "secondary"}
-                className="h-7.5 px-3.5 text-[13px] font-normal"
-              >
-                {item.action.label}
-              </Button>
-            </span>
+            {anomalies.map((item) => (
+              <div key={item.id} className={cn(columns, "h-13 text-[13.5px]")}>
+                <span>
+                  #{item.id} · {item.title}
+                </span>
+                <span className="text-body">{item.location}</span>
+                <span>
+                  <StatusChip status={item.status} />
+                </span>
+                <span>{item.wasteKw === null ? "—" : `${item.wasteKw} kW`}</span>
+                <span className="text-body">{item.since}</span>
+                <span>
+                  <Button
+                    variant={item.action.primary ? "primary" : "secondary"}
+                    className="h-7.5 px-3.5 text-[13px] font-normal"
+                  >
+                    {item.action.label}
+                  </Button>
+                </span>
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
       </div>
+      
     </Card>
   );
 }

@@ -10,7 +10,7 @@ type CardHeaderProps = {
 
 export function CardHeader({ title, subtitle, action, subtitleClassName }: CardHeaderProps) {
   return (
-    <div className="flex items-start justify-between gap-4">
+    <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
       <div className="flex flex-col gap-1.25">
         <h2 className="text-[19px] leading-6">{title}</h2>
         {subtitle && <p className={cn("text-[12.5px] text-muted", subtitleClassName)}>{subtitle}</p>}

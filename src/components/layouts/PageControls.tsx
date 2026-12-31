@@ -5,7 +5,7 @@ import { IconButton } from "../ui/IconButton";
 export function PageControls({ children, dateLabel = "Today, 22 Dec" }: { children?: ReactNode; dateLabel?: string }) {
   return (
     <>
-      <span className="flex h-10 items-center gap-2 rounded-full bg-white/70 px-4 text-[13.5px]">
+      <span className="hidden h-10 items-center gap-2 rounded-full bg-white/70 px-4 text-[13.5px] md:flex">
         <span className="size-2 animate-pulse rounded-full bg-accent" />
         Live · updated 5s ago
       </span>

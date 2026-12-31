@@ -32,7 +32,7 @@ export function IntegrationsCard({ className }: { className?: string }) {
     <Card id="integrations" className={cn("scroll-mt-6 pt-6.5 pb-6", className)}>
       <CardHeader title="Integrations" subtitle="Data sources and notification channels" />
 
-      <div className="grid grid-cols-3 gap-3 pt-5">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 pt-5">
         {integrations.map((item) => {
           const Icon = icons[item.icon];
           const isConnected = connected[item.id];

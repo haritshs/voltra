@@ -36,7 +36,7 @@ function AlertRow({ alert, isSelected, onSelect }: { alert: AlertItem; isSelecte
       aria-pressed={isSelected}
       onClick={onSelect}
       className={cn(
-        "flex h-20 w-full items-center gap-3.5 rounded-[18px] border px-3 text-left transition-colors",
+        "flex min-h-20 w-full items-center py-3 gap-3.5 rounded-[18px] border px-3 text-left transition-colors",
         isSelected ? "border-highlight bg-[#fdf1e6]" : "border-transparent hover:bg-subtle",
       )}
     >
@@ -51,7 +51,7 @@ function AlertRow({ alert, isSelected, onSelect }: { alert: AlertItem; isSelecte
           <span className="text-[11.5px] text-faint">#{alert.id}</span>
         </span>
         <span className="text-[12.5px] text-secondary">{alert.description}</span>
-        <span className="flex gap-1.5">
+        <span className="flex flex-wrap gap-1.5">
           <span className="flex h-5 items-center gap-1 rounded-full bg-[#f1f2f5] px-2 text-[11.5px] text-body">
             <MapPin className="size-2.75" strokeWidth={2} />
             {alert.location}
@@ -106,7 +106,7 @@ export function AlertInboxCard(props: AlertInboxCardProps) {
         }
       />
 
-      <div className="flex items-center justify-between pt-5 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-5 pb-3">
         <div role="tablist" className="flex gap-1 rounded-full bg-[#f1f2f5] p-1">
           {tabs.map((item) => {
             const isActive = item.value === tab;
@@ -130,7 +130,7 @@ export function AlertInboxCard(props: AlertInboxCardProps) {
         </div>
 
         <div className="flex gap-2">
-          <label className="flex h-9.5 w-52.5 items-center gap-2 rounded-full bg-subtle px-3.5">
+          <label className="flex h-9.5 w-full sm:w-52.5 items-center gap-2 rounded-full bg-subtle px-3.5">
             <Search className="size-3.5 shrink-0 text-muted" strokeWidth={1.75} />
             <input
               value={search}

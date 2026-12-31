@@ -2,6 +2,7 @@
 import { PageHeader } from "../components/layouts/PageHeader";
 //import { IconButton } from "../components/ui/IconButton";
 import { PageControls } from "../components/layouts/PageControls";
+import { ThreeColumnLayout } from "../components/layouts/ThreeColumnLayout";
 
 import {
   anomalies,
@@ -46,22 +47,27 @@ export function OverviewPage() {
     <>
       <PageHeader title="Energy Center" actions={<PageControls />} />
 
-      <div className="grid grid-cols-[420px_minmax(0,1fr)_399px] items-start gap-5 pt-5.25 pb-24">
-        <div className="flex flex-col gap-5">
-          <CurrentLoadCard {...currentLoad} />
-          <EnergyCostCard {...energyCost} />
-        </div>
-
-        <div className="flex flex-col gap-5">
-          <EnergyFlowCard totals={flowTotals} flow={energyFlow} liveKw={currentLoad.valueKw} />
-          <AnomaliesCard anomalies={anomalies}/>
-        </div>
-
-        <div className="flex flex-col gap-5">
-          <BuildingInsightsCard {...insight} />
-          <FloorLoadCard floors={floorLoads} />
-        </div>
-      </div>
+      <ThreeColumnLayout
+        className="items-start"
+        left={
+          <>
+            <CurrentLoadCard {...currentLoad} />
+            <EnergyCostCard {...energyCost} />
+          </>
+        }
+        main={
+          <>
+            <EnergyFlowCard totals={flowTotals} flow={energyFlow} liveKw={currentLoad.valueKw} />
+            <AnomaliesCard anomalies={anomalies} />
+          </>
+        }
+        right={
+          <>
+            <BuildingInsightsCard {...insight} />
+            <FloorLoadCard floors={floorLoads} />
+          </>
+        }
+      />
       <QuickControls className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2" />
     </>
   );

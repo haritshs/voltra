@@ -41,7 +41,7 @@ export function EnergyFlowCard({ totals, flow, liveKw }: EnergyFlowCardProps) {
         }
       />
 
-      <div className="grid grid-cols-3 pt-5">
+      <div className="grid grid-cols-1 gap-4 pt-5 sm:grid-cols-3">
         {totals.map((total) => {
           const [whole, decimal] = total.value.split(".");
           const TrendIcon = total.trend === "up" ? ArrowUp : ArrowDown;
@@ -49,8 +49,8 @@ export function EnergyFlowCard({ totals, flow, liveKw }: EnergyFlowCardProps) {
             <div key={total.label} className="flex flex-col items-center gap-1">
               <p className="flex items-start gap-1.5">
                 <span className="flex items-baseline gap-0.5">
-                  <span className="text-[58px] leading-[73px]">{whole}</span>
-                  {decimal && <span className="text-[58px] leading-[73px] text-ghost">.{decimal}</span>}
+                  <span className="text-[40px] leading-[50px] md:text-[58px] md:leading-[73px]">{whole}</span>
+                  {decimal && <span className="text-[40px] leading-[50px] md:text-[58px] md:leading-[73px] text-ghost">.{decimal}</span>}
                   <span className="text-[17px] font-light text-faint">{total.unit}</span>
                 </span>
                 <TrendIcon className="size-3" strokeWidth={2} />
@@ -82,7 +82,11 @@ export function EnergyFlowCard({ totals, flow, liveKw }: EnergyFlowCardProps) {
         </p>
       </div>
 
-      <EnergyFlowChart data={flow} />
+      <div className="-mx-1 overflow-x-auto px-1">
+        <div className="min-w-[720px]">
+          <EnergyFlowChart data={flow} />
+        </div>
+      </div>
     </Card>
   );
 }
